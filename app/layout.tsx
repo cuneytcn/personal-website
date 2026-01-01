@@ -1,3 +1,4 @@
+import ThemeProvider from '@/components/theme_provider';
 import '@/styles/globals.css';
 import { Theme } from '@radix-ui/themes';
 import '@radix-ui/themes/styles.css';
@@ -11,11 +12,15 @@ const googleSans = Google_Sans({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
    return (
-      <html lang="tr">
+      <html lang="tr" suppressHydrationWarning>
          <body className={googleSans.variable}>
-            <Theme scaling="100%" appearance="dark">
-               {children}
-            </Theme>
+            <ThemeProvider
+               attribute="class"
+               defaultTheme="system"
+               enableSystem
+               disableTransitionOnChange>
+               <Theme scaling="100%">{children}</Theme>
+            </ThemeProvider>
          </body>
       </html>
    );

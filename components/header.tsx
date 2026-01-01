@@ -9,6 +9,7 @@ import {
    Text,
    TextField,
 } from '@radix-ui/themes';
+import ThemeSwitcher from './theme_switcher';
 
 export default function Header() {
    return (
@@ -30,13 +31,17 @@ export default function Header() {
          }}>
          <header>
             <Flex direction="column" gap="5">
-               <Avatar
-                  fallback="C"
-                  radius="full"
-                  size="6"
-                  variant="soft"
-                  color="gray"
-               />
+               <Flex justify="between" align="center">
+                  <Avatar
+                     fallback="C"
+                     radius="full"
+                     size="7"
+                     variant="soft"
+                     color="gray"
+                  />
+                  {/* Theme Switcher Here */}
+                  <ThemeSwitcher />
+               </Flex>
 
                <Flex direction="column" gap="2">
                   <Heading as="h1" size="5" weight="regular" color="gray">
