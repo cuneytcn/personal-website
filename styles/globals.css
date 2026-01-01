@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+@layer base {
+   .radix-themes {
+      --default-font-family: var(--font-google-sans) !important;
+
+      /* Custom Shadows */
+      --custom-shadow-1: rgba(0, 0, 0, 0.07) 0px 4px 12px;
+   }
+}
